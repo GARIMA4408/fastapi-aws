@@ -9,11 +9,11 @@ load_dotenv()
 
 Base = declarative_base()
 
-if os.getenv("DEPLOYMENT_ENVIRONMENT") == 'DEV':
-    engine = create_engine(os.getenv("DB_URL"), connect_args={'check_same_thread': False})
-else:
-    engine = create_engine(os.getenv("DB_URL"))
-
+#if os.getenv("DEPLOYMENT_ENVIRONMENT") == 'DEV':
+    #engine = create_engine(os.getenv("DB_URL"), connect_args={'check_same_thread': False})
+#else:
+  #  engine = create_engine(os.getenv("DB_URL"))
+engine = create_engine("postgresql://postgres:2005!Gari@fastapi-aws-database.c7kgagqiw13b.us-east-2.rds.amazonaws.com:5432/fastapidb")
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 class User(Base):
